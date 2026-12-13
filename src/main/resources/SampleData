@@ -1,0 +1,8 @@
+Customers Table Sample Data
+INSERT INTO customers (full_name, type, phone) VALUES ('John Mukasa', 'Individual', '+256701123456'),('Sarah Nalubega', 'Individual', '+256772987654'),('Kampala Transport Ltd', 'Organization', '+256414222333'),('SafeRide Logistics', 'Organization', '+256312444555'),('David Ochieng', 'Individual', '+256755111222');
+
+Products Table Sample Data
+INSERT INTO products (name, category, type, origin, cost_price, resale_price, stock) VALUES('Bridgestone Turanza', 'Tire', 'Brand New', 'Japan', 8000.00, 15000.00, 50),('Continental ContiPremium', 'Tire', 'Used', 'Germany', 4000.00, 9000.00, 25),('Pirelli Cinturato', 'Tire', 'Brand New', 'Italy', 11000.00, 20000.00, 30),('Toyota Camry Brake Pads', 'Spare Part', 'Brand New', 'Japan', 3000.00, 8500.00, 100),('BMW X5 Shock Absorbers', 'Spare Part', 'Brand New', 'Germany', 6000.00, 12000.00, 40),('Toyota Hilux Bumper', 'Spare Part', 'Used', 'Kenya', 5000.00, 15000.00, 15),('Double Coin Radial', 'Tire', 'Brand New', 'China', 4500.00, 10000.00, 200);
+
+Clinic_jobs Table Sample Data
+INSERT INTO clinic_jobs (vehicle_no, service_type, cost, status) VALUES('UBQ 123A', 'Puncture Repair', 15000.00, 'Completed'),('UAK 456B', 'Wheel Alignment', 30000.00, 'Pending'),('UCD 789C', 'Tire Rotation & Balancing', 25000.00, 'Completed'),('UBD 321D', 'Full Tire Servicing', 50000.00, 'Pending');

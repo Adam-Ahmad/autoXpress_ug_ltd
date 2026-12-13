@@ -1,0 +1,42 @@
+CREATE DATABASE autoxpress_db;
+USE autoxpress_db;
+
+CREATE TABLE products (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    category VARCHAR(50) NOT NULL,
+	type VARCHAR(50) NOT NULL,
+    origin VARCHAR(50) NOT NULL, 
+    cost_price DECIMAL(10,2) NOT NULL,
+    resale_price DECIMAL(10,2) NOT NULL,
+    stock INT DEFAULT 0
+);
+
+CREATE TABLE customers (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(100) NOT NULL,
+    type VARCHAR(50) NOT NULL, 
+    phone VARCHAR(20)
+);
+
+CREATE TABLE sales (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    customer_id BIGINT,
+    product_id BIGINT,
+    quantity INT NOT NULL,
+    total_amount DECIMAL(10,2) NOT NULL,
+    payment_type VARCHAR(20) NOT NULL, 
+    amount_paid DECIMAL(10,2) DEFAULT 0.00,
+    sale_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (customer_id) REFERENCES customers(id),
+    FOREIGN KEY (product_id) REFERENCES products(id)
+);
+
+CREATE TABLE clinic_jobs (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    vehicle_no VARCHAR(20) NOT NULL,
+    service_type VARCHAR(50) NOT NULL,
+    cost DECIMAL(10,2) NOT NULL,
+    status VARCHAR(20) DEFAULT 'Pending',
+    job_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
