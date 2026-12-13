@@ -24,13 +24,9 @@ public class ReportsPanel extends JPanel {
     private final ReportService reportService;
 
     private JLabel lblSalesValue;
-    private JLabel lblSalesSub;
     private JLabel lblProfitValue;
-    private JLabel lblProfitSub;
     private JLabel lblClinicValue;
-    private JLabel lblClinicSub;
     private JLabel lblInventoryValue;
-    private JLabel lblInventorySub;
     private JLabel lblLastUpdated;
 
     private DefaultTableModel paymentModel;
@@ -54,7 +50,7 @@ public class ReportsPanel extends JPanel {
 
         JPanel titleGroup = new JPanel(new GridLayout(2, 1));
         titleGroup.setOpaque(false);
-        JLabel lblHeading = new JLabel("Company Overview Report");
+        JLabel lblHeading = new JLabel("Overview Report");
         lblHeading.setFont(UITheme.FONT_SECTION.deriveFont(15f));
         lblHeading.setForeground(UITheme.TEXT_PRIMARY);
         lblLastUpdated = new JLabel("Last updated: -");
@@ -79,20 +75,16 @@ public class ReportsPanel extends JPanel {
         kpiGrid.setOpaque(false);
 
         lblSalesValue = new JLabel("UGX 0.00");
-        lblSalesSub = new JLabel("Collected: UGX 0.00");
-        kpiGrid.add(createKpiCard("TOTAL SALES REVENUE", lblSalesValue, lblSalesSub, UITheme.BRAND_RED));
+        kpiGrid.add(createKpiCard("TOTAL SALES REVENUE", lblSalesValue));
 
         lblProfitValue = new JLabel("UGX 0.00");
-        lblProfitSub = new JLabel("From 0 sales");
-        kpiGrid.add(createKpiCard("ESTIMATED PRODUCT PROFIT", lblProfitValue, lblProfitSub, new Color(22, 128, 61)));
+        kpiGrid.add(createKpiCard("ESTIMATED PRODUCT PROFIT", lblProfitValue));
 
         lblClinicValue = new JLabel("UGX 0.00");
-        lblClinicSub = new JLabel("0 total jobs");
-        kpiGrid.add(createKpiCard("CAR CLINIC REVENUE", lblClinicValue, lblClinicSub, new Color(37, 99, 235)));
+        kpiGrid.add(createKpiCard("CAR CLINIC REVENUE", lblClinicValue));
 
         lblInventoryValue = new JLabel("UGX 0.00");
-        lblInventorySub = new JLabel("0 units | 0 customers");
-        kpiGrid.add(createKpiCard("INVENTORY STOCK VALUE", lblInventoryValue, lblInventorySub, new Color(180, 83, 9)));
+        kpiGrid.add(createKpiCard("INVENTORY STOCK VALUE", lblInventoryValue));
 
         JPanel northContainer = new JPanel(new BorderLayout(0, 12));
         northContainer.setOpaque(false);
@@ -116,13 +108,13 @@ public class ReportsPanel extends JPanel {
         add(tablesGrid, BorderLayout.CENTER);
     }
 
-    private JPanel createKpiCard(String title, JLabel valueLabel, JLabel subLabel, Color accentColor) {
+    private JPanel createKpiCard(String title, JLabel valueLabel) {
         JPanel card = new JPanel(new BorderLayout(0, 6));
         card.setBackground(UITheme.BG_CARD);
         card.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(UITheme.BORDER_LIGHT, 1),
                 BorderFactory.createCompoundBorder(
-                        BorderFactory.createMatteBorder(3, 0, 0, 0, accentColor),
+                        BorderFactory.createEmptyBorder(3, 0, 0, 0),
                         BorderFactory.createEmptyBorder(10, 12, 10, 12)
                 )
         ));
@@ -134,12 +126,8 @@ public class ReportsPanel extends JPanel {
         valueLabel.setFont(new Font("Segoe UI", Font.BOLD, 17));
         valueLabel.setForeground(UITheme.TEXT_PRIMARY);
 
-        subLabel.setFont(UITheme.FONT_SUBTITLE);
-        subLabel.setForeground(UITheme.TEXT_MUTED);
-
         card.add(lblTitle, BorderLayout.NORTH);
         card.add(valueLabel, BorderLayout.CENTER);
-        card.add(subLabel, BorderLayout.SOUTH);
         return card;
     }
 
@@ -168,20 +156,16 @@ public class ReportsPanel extends JPanel {
             CompanyReportData data = reportService.generateCompanyReport();
 
             lblSalesValue.setText(UITheme.formatUGX(data.totalSalesRevenue()));
-            lblSalesSub.setText(String.format("Paid: %s | Due: %s",
-                    UITheme.formatAmount(data.totalAmountPaid()),
-                    UITheme.formatAmount(data.totalCreditDue())));
+
 
             lblProfitValue.setText(UITheme.formatUGX(data.estimatedProfit()));
-            lblProfitSub.setText("Across " + data.salesCount() + " recorded sale(s)");
+
 
             lblClinicValue.setText(UITheme.formatUGX(data.totalClinicRevenue()));
-            lblClinicSub.setText(String.format("%d total job(s) | %d active",
-                    data.totalClinicJobs(), data.activeClinicJobs()));
+
 
             lblInventoryValue.setText(UITheme.formatUGX(data.inventoryStockValue()));
-            lblInventorySub.setText(String.format("%d products (%d units) | %d customers",
-                    data.productCount(), data.totalUnitsInStock(), data.customerCount()));
+
 
             paymentModel.setRowCount(0);
             for (PaymentSummary row : data.paymentBreakdown()) {
@@ -245,14 +229,14 @@ public class ReportsPanel extends JPanel {
 
         sb.append("KEY COMPANY SUMMARY\n");
         sb.append("------------------------------------------------------------\n");
-        sb.append("Total Sales Revenue     : ").append(lblSalesValue.getText())
-                .append(" (").append(lblSalesSub.getText()).append(")\n");
-        sb.append("Estimated Product Profit: ").append(lblProfitValue.getText())
-                .append(" (").append(lblProfitSub.getText()).append(")\n");
-        sb.append("Car Clinic Revenue      : ").append(lblClinicValue.getText())
-                .append(" (").append(lblClinicSub.getText()).append(")\n");
-        sb.append("Inventory Stock Value   : ").append(lblInventoryValue.getText())
-                .append(" (").append(lblInventorySub.getText()).append(")\n\n");
+        sb.append("Total Sales Revenue     : ").append(lblSalesValue.getText());
+
+        sb.append("Estimated Product Profit: ").append(lblProfitValue.getText());
+
+        sb.append("Car Clinic Revenue      : ").append(lblClinicValue.getText());
+
+        sb.append("Inventory Stock Value   : ").append(lblInventoryValue.getText());
+
 
         appendTableSection(sb, "SALES BY PAYMENT METHOD", paymentModel);
         appendTableSection(sb, "TOP SELLING PRODUCTS", topProductsModel);

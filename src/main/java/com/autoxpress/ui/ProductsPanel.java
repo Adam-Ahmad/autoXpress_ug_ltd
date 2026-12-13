@@ -62,8 +62,8 @@ public class ProductsPanel extends JPanel {
 
         // Row 0: Name, Category, Type, Origin
         addFormField(fieldsGrid, gbc, 0, 0, "Product Name:", txtName);
-        addFormField(fieldsGrid, gbc, 2, 0, "Category:", cmbCategory);
-        addFormField(fieldsGrid, gbc, 4, 0, "Type:", cmbType);
+        addFormField(fieldsGrid, gbc, 2, 0, "Condition:", cmbCategory);
+        addFormField(fieldsGrid, gbc, 4, 0, "Category:", cmbType);
         addFormField(fieldsGrid, gbc, 6, 0, "Origin:", txtOrigin);
 
         // Row 1: Cost Price, Resale Price, Initial Stock
@@ -94,7 +94,7 @@ public class ProductsPanel extends JPanel {
 
         // --- Center Card: Inventory Table ---
         JPanel tableCard = UITheme.createCardPanel("Product Inventory");
-        String[] cols = {"ID", "Product Name", "Category", "Type", "Origin", "Cost (UGX)", "Resale (UGX)", "Stock"};
+        String[] cols = {"ID", "Product Name", "Category", "Condition", "Origin", "Cost (UGX)", "Resale (UGX)", "Stock"};
         model = new DefaultTableModel(cols, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
