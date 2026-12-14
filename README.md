@@ -12,19 +12,19 @@ Inventory, Point of Sale, Invoicing, Car Clinic & Reporting System
 
 ## About The Project
 
-AutoXpress Uganda Limited is a comprehensive desktop management application designed to streamline operations for automotive service centers, retail parts shops, and clinics. Built with a robust Spring Boot backend and a responsive Java Swing desktop interface, it provides an all-in-one solution for managing inventory, processing sales, generating invoices, tracking car clinic services, and producing detailed business reports.
+**AutoXpress Uganda Limited** is a comprehensive desktop management application designed to streamline operations for automotive service centers, retail parts shops, and clinics. Built with a robust Spring Boot backend and a responsive Java Swing desktop interface, it provides an all-in-one solution for managing inventory, processing sales, generating invoices, tracking car clinic services, and producing detailed business reports.
 
 ---
 
 ## Features
 
-- Inventory Management: Track auto parts, products, stock levels, and pricing.
-- Point of Sale (POS): Fast and intuitive sales processing with real-time stock updates.
-- Invoicing: Generate professional, detailed invoices for customers instantly.
-- Car Clinic Module: Manage service records, repairs, and maintenance workflows.
-- Customer Management: Maintain a centralized database of customer profiles and histories.
-- Reporting System: Generate insightful business reports (sales, inventory, services) with an enhanced UI theme.
-- Custom UI Theming: Modernized, user-friendly desktop interface with adjustable global font sizing and system look-and-feel integration.
+- **Inventory Management**: Track auto parts, products, stock levels, and pricing.
+- **Point of Sale (POS)**: Fast and intuitive sales processing with real-time stock updates.
+- **Invoicing**: Generate professional, detailed invoices for customers instantly.
+- **Car Clinic Module**: Manage service records, repairs, and maintenance workflows.
+- **Customer Management**: Maintain a centralized database of customer profiles and histories.
+- **Reporting System**: Generate insightful business reports (sales, inventory, services) with an enhanced UI theme.
+- **Custom UI Theming**: Modernized, user-friendly desktop interface with adjustable global font sizing and system look-and-feel integration.
 
 ---
 
