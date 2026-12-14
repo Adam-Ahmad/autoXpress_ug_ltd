@@ -3,9 +3,7 @@ package com.autoxpress.entity;
 import jakarta.persistence.*;
 
 /**
- * Hibernate JPA entity mapped to the {@code customers} table in {@code autoxpress_db}.
- *
- * <p>Stores both individual motorists and corporate/organization accounts.</p>
+ * Hibernate JPA entity mapped to the  table in autoxpress_db.
  */
 @Entity
 @Table(name = "customers")

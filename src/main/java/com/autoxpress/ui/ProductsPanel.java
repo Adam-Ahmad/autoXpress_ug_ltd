@@ -2,6 +2,7 @@ package com.autoxpress.ui;
 
 import com.autoxpress.entity.Product;
 import com.autoxpress.service.ProductService;
+import org.hibernate.Hibernate;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -9,12 +10,7 @@ import java.awt.*;
 import java.math.BigDecimal;
 import java.util.List;
 
-/**
- * Swing panel for managing AutoXpress products via {@link ProductService}.
- *
- * <p>Provides dropdown selectors for product category ({@code New} / {@code Used}) and
- * type ({@code Tire} / {@code Spare Part}), stock adjustments, and a live inventory table.</p>
- */
+//Swing panel for managing  products
 public class ProductsPanel extends JPanel {
 
     private final ProductService productService;
@@ -133,7 +129,7 @@ public class ProductsPanel extends JPanel {
         panel.add(field, gbc);
     }
 
-    /** Validates inputs and persists a new product through {@link ProductService}. */
+//    Validates inputs and persists a new product
     private void addProduct() {
         String name = UITheme.requireText(this, txtName, "Product Name");
         if (name == null) return;
@@ -163,7 +159,7 @@ public class ProductsPanel extends JPanel {
         }
     }
 
-    /** Prompts for a new stock quantity on the selected row and persists via Hibernate. */
+//     Prompts for a new stock quantity on the selected row and persists via Hibernate.
     private void updateSelectedStock() {
         int selectedRow = tblProducts.getSelectedRow();
         if (selectedRow == -1) {
@@ -200,7 +196,7 @@ public class ProductsPanel extends JPanel {
         }
     }
 
-    /** Reloads all products from Hibernate/JPA into the inventory table. */
+//    Reloads all products from Hibernate/JPA into the inventory table.
     public void loadProducts() {
         model.setRowCount(0);
         try {

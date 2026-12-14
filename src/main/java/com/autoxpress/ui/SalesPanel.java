@@ -19,10 +19,8 @@ import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * Point-of-Sale panel powered by {@link SaleService}, {@link ProductService},
- * and {@link CustomerService}.
- */
+// Sale panel
+
 public class SalesPanel extends JPanel {
 
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");

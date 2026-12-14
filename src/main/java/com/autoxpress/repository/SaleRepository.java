@@ -11,12 +11,12 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Spring Data JPA repository for {@link Sale} transactions and sales analytics queries.
+ * Spring Data JPA repository for transactions and sales analytics queries.
  */
 public interface SaleRepository extends JpaRepository<Sale, Long> {
 
     /**
-     * Fetches all sales eagerly with their associated {@code customer} and {@code product}
+     * Fetches all sales eagerly with their associated and
      * in a single query to avoid N+1 lazy-loading queries in the UI.
      */
     @Query("SELECT s FROM Sale s LEFT JOIN FETCH s.customer JOIN FETCH s.product ORDER BY s.saleDate DESC, s.id DESC")

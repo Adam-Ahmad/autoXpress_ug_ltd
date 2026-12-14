@@ -12,12 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.util.List;
 
-/**
- * Transactional business service for recording sales and fetching invoice details.
- *
- * <p>Uses Spring's {@link Transactional} boundary and pessimistic row locking so
- * stock validation, sale persistence, and stock deduction execute atomically.</p>
- */
+//Transactional business service for recording sales and fetching invoice details.
 @Service
 public class SaleService {
 
@@ -33,7 +28,7 @@ public class SaleService {
         this.customerRepository = customerRepository;
     }
 
-    /** Returns all sales with eagerly loaded product and customer details. */
+//    Returns all sales with eagerly loaded product and customer details.
     @Transactional(readOnly = true)
     public List<Sale> getAllSales() {
         return saleRepository.findAllWithDetails();
@@ -46,16 +41,8 @@ public class SaleService {
                 .orElseThrow(() -> new IllegalArgumentException("Sale record #" + saleId + " could not be found."));
     }
 
-    /**
-     * Records a new product sale and deducts inventory inside a single database transaction.
-     *
-     * @param productId   ID of the product being sold
-     * @param customerId  optional customer ID ({@code null} or {@code <= 0} for walk-in guest)
-     * @param quantity    number of units sold (must be positive)
-     * @param paymentType payment method label (e.g., Cash, Mobile Money, Credit)
-     * @param amountPaid  amount paid at time of sale
-     * @return the persisted {@link Sale} including its generated ID
-     */
+//  Records a new product sale and deducts inventory inside a single database transaction.
+
     @Transactional
     public Sale recordSale(Long productId, Long customerId, int quantity,
                            String paymentType, BigDecimal amountPaid) {

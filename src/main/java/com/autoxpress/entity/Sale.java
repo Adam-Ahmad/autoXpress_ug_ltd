@@ -5,11 +5,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
- * Hibernate JPA entity mapped to the {@code sales} table in {@code autoxpress_db}.
- *
- * <p>Links each sale to a {@link Product} and an optional {@link Customer}
- * ({@code null} represents a walk-in/guest customer), along with quantity, total amount,
- * payment type, amount paid, and sale timestamp.</p>
+ * Hibernate JPA entity mapped to the sales table in autoxpress_db.
  */
 @Entity
 @Table(name = "sales")

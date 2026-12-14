@@ -14,9 +14,8 @@ import java.nio.file.Files;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-/**
- * Company-wide executive report panel powered by {@link ReportService}.
- */
+
+// report panel .
 public class ReportsPanel extends JPanel {
 
     private static final SimpleDateFormat TIMESTAMP_FORMAT = new SimpleDateFormat("yyyy-MM-dd HH:mm");

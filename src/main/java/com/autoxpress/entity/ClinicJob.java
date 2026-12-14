@@ -5,10 +5,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
- * Hibernate JPA entity mapped to the {@code clinic_jobs} table in {@code autoxpress_db}.
- *
- * <p>Tracks vehicle service jobs registered at the AutoXpress Car Clinic, including
- * registration plate, service description, estimated cost, workflow status, and timestamp.</p>
+ * Hibernate JPA entity mapped to the clinic_jobs table in autoxpress_db.
  */
 @Entity
 @Table(name = "clinic_jobs")

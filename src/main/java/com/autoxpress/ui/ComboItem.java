@@ -2,10 +2,7 @@ package com.autoxpress.ui;
 
 import java.util.Objects;
 
-/**
- * Lightweight value object for populating Swing {@link javax.swing.JComboBox} controls
- * with entity IDs and display labels.
- */
+
 public class ComboItem {
 
     private final long id;

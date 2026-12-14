@@ -4,11 +4,7 @@ import jakarta.persistence.*;
 import java.math.BigDecimal;
 
 /**
- * Hibernate JPA entity mapped to the {@code products} table in {@code autoxpress_db}.
- *
- * <p>Represents a tire or spare part stocked by AutoXpress Uganda Limited, including its
- * condition category ({@code New} / {@code Used}), type ({@code Tire} / {@code Spare Part}),
- * pricing in UGX, and available stock count.</p>
+ * Hibernate JPA entity mapped to the products table in autoxpress_db.
  */
 @Entity
 @Table(name = "products")

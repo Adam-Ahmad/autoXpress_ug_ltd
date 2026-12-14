@@ -8,9 +8,7 @@ import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.util.List;
 
-/**
- * Swing panel for registering and viewing AutoXpress customers via {@link CustomerService}.
- */
+//Swing panel for registering and viewing customers
 public class CustomersPanel extends JPanel {
 
     private final CustomerService customerService;

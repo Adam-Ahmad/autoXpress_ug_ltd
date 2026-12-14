@@ -19,15 +19,10 @@ import java.util.Enumeration;
 import java.util.HashSet;
 import java.util.Set;
 
-/**
- * Shared visual theme, branding utilities, table styling, and input validation helpers
- * for the AutoXpress Uganda Limited desktop application.
- */
+// Main Theme Class
 public final class UITheme {
 
-    // -------------------------------------------------------------------------
-    // Brand & UI Color Palette (aligned with AutoXpress Logo.png)
-    // -------------------------------------------------------------------------
+    //Brand & UI Color Palette
     public static final Color BRAND_YELLOW = new Color(251, 224, 0);
     public static final Color BRAND_RED = new Color(216, 25, 33);
     public static final Color BRAND_RED_HOVER = new Color(185, 20, 28);
@@ -45,9 +40,7 @@ public final class UITheme {
     public static final Color BTN_SECONDARY_BG = new Color(238, 241, 245);
     public static final Color BTN_SECONDARY_HOVER = new Color(224, 229, 236);
 
-    // -------------------------------------------------------------------------
-    // Typography
-    // -------------------------------------------------------------------------
+    //Typography
     private static final String FONT_FAMILY = "Segoe UI";
     public static final Font FONT_TITLE = new Font(FONT_FAMILY, Font.BOLD, 19);
     public static final Font FONT_SUBTITLE = new Font(FONT_FAMILY, Font.PLAIN, 12);
@@ -61,11 +54,7 @@ public final class UITheme {
     private UITheme() {
     }
 
-    /**
-     * Scales all default Swing UI fonts to a consistent point size before building frames.
-     *
-     * @param newSize target point size
-     */
+    //Scales all default Swing UI fonts to a consistent point size before building frames.
     public static void setGlobalFontSize(float newSize) {
         Enumeration<Object> keys = UIManager.getDefaults().keys();
         while (keys.hasMoreElements()) {
@@ -77,13 +66,9 @@ public final class UITheme {
         }
     }
 
-    // -------------------------------------------------------------------------
-    // Logo & Image Loading
-    // -------------------------------------------------------------------------
+    //Logo & Image Loading
 
-    /**
-     * Loads {@code Logo.png} from the classpath or local project directories.
-     */
+    //Loads {@code Logo.png} from the classpath or local project directories.
     public static BufferedImage loadLogoImage() {
         try (InputStream in = UITheme.class.getResourceAsStream("/Logo.png")) {
             if (in != null) {
@@ -112,9 +97,7 @@ public final class UITheme {
         return null;
     }
 
-    /**
-     * Scales an image using bicubic interpolation for crisp logo rendering.
-     */
+    //Scales an image using bicubic interpolation for crisp logo rendering.
     public static BufferedImage scaleImage(Image source, int targetWidth, int targetHeight) {
         BufferedImage scaled = new BufferedImage(targetWidth, targetHeight, BufferedImage.TYPE_INT_ARGB);
         Graphics2D g2 = scaled.createGraphics();
@@ -126,10 +109,7 @@ public final class UITheme {
         return scaled;
     }
 
-    // -------------------------------------------------------------------------
-    // Component & Container Styling
-    // -------------------------------------------------------------------------
-
+    //Component and Container Styling
     public static JPanel createCardPanel(String title) {
         JPanel card = new JPanel(new BorderLayout(0, 10));
         card.setBackground(BG_CARD);
@@ -255,10 +235,8 @@ public final class UITheme {
         table.setDefaultRenderer(Object.class, cellRenderer);
     }
 
-    // -------------------------------------------------------------------------
-    // Formatting & Validation Helpers
-    // -------------------------------------------------------------------------
 
+    // Formatting and Validation Helpers
     public static String formatAmount(BigDecimal amount) {
         return MONEY_FORMAT.format(amount != null ? amount : BigDecimal.ZERO);
     }

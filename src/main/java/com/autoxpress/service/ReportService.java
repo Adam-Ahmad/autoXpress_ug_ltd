@@ -35,7 +35,7 @@ public class ReportService {
         this.clinicJobRepository = clinicJobRepository;
     }
 
-    /** Builds a complete snapshot of company performance inside a read-only transaction. */
+//    Builds a complete snapshot of company performance inside a read-only transaction.
     @Transactional(readOnly = true)
     public CompanyReportData generateCompanyReport() {
         long salesCount = saleRepository.count();
@@ -98,7 +98,7 @@ public class ReportService {
         return BigDecimal.ZERO;
     }
 
-    /** Immutable snapshot of all company KPIs and breakdown lists. */
+//     Immutable snapshot of all company KPIs and breakdown lists.
     public record CompanyReportData(
             long salesCount,
             BigDecimal totalSalesRevenue,

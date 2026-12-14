@@ -19,10 +19,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.time.format.DateTimeFormatter;
 
-/**
- * Modal dialog that renders, prints, and exports a formatted sales invoice
- * loaded via {@link SaleService}.
- */
+
+// Rendering, printing, and exports sales invoice
 public class InvoiceDialog extends JDialog implements Printable {
 
     private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
